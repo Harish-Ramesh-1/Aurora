@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis handles this */
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Dark mode defaults */
+.dark body {
+  background-color: #080616;
+  color: #F7F8F0;
+}
+
+body {
+  background-color: #F7F8F0;
+  color: #355872;
+}
+
+/* Dark mode: subtle depth gradient per section (#080616 → #1A1953 center) */
+/* Hero has inline background style which takes precedence, so only non-Hero sections are affected */
+.dark main > section {
+  background: linear-gradient(180deg, transparent 0%, rgba(26, 25, 83, 0.05) 50%, transparent 100%);
+}
+
+/* Light mode: ensure sections are clean — no colored tints */
+main > section {
+  background: transparent;
+}
+
+/* Lenis smooth-scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Glass card */
+@layer components {
+  .glass-dark {
+    background: rgba(26, 25, 83, 0.35);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(47, 47, 228, 0.15);
+  }
+
+  .glass-light {
+    background: rgba(156, 213, 255, 0.18);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(122, 170, 206, 0.3);
+  }
+
+  .glow-highlight {
+    box-shadow: 0 0 32px rgba(47, 47, 228, 0.25), 0 0 8px rgba(47, 47, 228, 0.15);
+  }
+
+  .glow-light {
+    box-shadow: 0 0 32px rgba(53, 88, 114, 0.2), 0 0 8px rgba(122, 170, 206, 0.2);
+  }
+
+  .text-gradient-dark {
+    background: linear-gradient(135deg, #ffffff 0%, #9CD5FF 50%, #2F2FE4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-light {
+    background: linear-gradient(135deg, #080616 0%, #162E93 50%, #355872 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: linear-gradient(180deg, #7AAACE 0%, #355872 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #9CD5FF 0%, #7AAACE 100%);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #2F2FE4 0%, #162E93 100%);
+  border: 1px solid rgba(156, 213, 255, 0.1);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #5252f0 0%, #2F2FE4 100%);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #162E93 transparent;
+}
+
+.dark * {
+  scrollbar-color: #2F2FE4 transparent;
+}
+
+/* Selection */
+.dark ::selection {
+  background: rgba(47, 47, 228, 0.35);
+  color: #fff;
+}
+
+::selection {
+  background: rgba(122, 170, 206, 0.4);
+  color: #355872;
+}
