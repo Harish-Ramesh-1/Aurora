@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Registration {
+  id                  String        @id @default(uuid())
+  event_category      String        // e.g., "hackathon", "debate", "poster_making", "idea_pitching"
+  unique_team_code    String        @unique
+  team_name           String
+  participation_type  String        // "Solo" or "Squad"
+  total_members       Int
+  amount_paid         Int
+  payment_status      String        @default("PENDING") // PENDING, PAID, FAILED
+  razorpay_order_id   String?       @unique
+  razorpay_payment_id String?       @unique
+  created_at          DateTime      @default(now())
+
+  participants        Participant[]
+}
+
+model Participant {
+  id                  String        @id @default(uuid())
+  registration_id     String
+  registration        Registration  @relation(fields: [registration_id], references: [id])
+  name                String
+  registration_number String        // Assuming univ reg numbers are strings
+  email               String
+  mobile              String
+  is_leader           Boolean       @default(false)
+  qr_token            String        @unique @default(uuid())
+  checked_in          Boolean       @default(false)
+  checked_in_at       DateTime?
+}
