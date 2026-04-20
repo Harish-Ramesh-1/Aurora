@@ -12,7 +12,9 @@ import Footer         from './components/Footer'
 import IdeaPitchingPage  from './pages/IdeaPitchingPage'
 import DebatePage        from './pages/DebatePage'
 import PosterMakingPage  from './pages/PosterMakingPage'
+import BuildathonPage from './pages/BuildathonPage'
 import HackathonRegistration from './pages/HackathonRegistration'
+import OtherEventsRegistration from './pages/OtherEventsRegistration'
 import AdminLogin from './pages/admin/AdminLogin'
 import AdminDashboard from './pages/admin/AdminDashboard'
 
@@ -44,7 +46,9 @@ export default function App() {
           <Route path="/events/idea-pitching" element={<IdeaPitchingPage />} />
           <Route path="/events/debate"        element={<DebatePage />} />
           <Route path="/events/poster-making" element={<PosterMakingPage />} />
+          <Route path="/events/buildathon"    element={<BuildathonPage />} />
           <Route path="/events/hackathon/register" element={<HackathonRegistration />} />
+          <Route path="/events/:eventId/register" element={<OtherEventsRegistration />} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
         </Routes>

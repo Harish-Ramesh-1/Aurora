@@ -2,7 +2,7 @@ import { useState, useEffect, Fragment } from 'react'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ChevronDown, ChevronUp, Trash2, ShieldBan, Sparkles } from 'lucide-react'
+import { ChevronDown, ChevronUp, Trash2, ShieldBan, Sparkles, Send } from 'lucide-react'
 
 const PREFERRED_BASE_URL = 'http://localhost:5000'
 
@@ -50,6 +50,18 @@ export default function AdminDashboard() {
       setRegistrations(registrations.filter(r => r.id !== id))
     } catch (err) {
       alert("Failed to delete.")
+    }
+  }
+
+  const handleResend = async (id) => {
+    try {
+      const token = localStorage.getItem('adminToken')
+      await axios.post(`${PREFERRED_BASE_URL}/api/admin/resend-qr/${id}`, {}, {
+        headers: { Authorization: `Bearer ${token}` }
+      })
+      alert("QR Ticket Resent to user successfully!")
+    } catch(err) {
+      alert("Failed to resend ticket.")
     }
   }
 
@@ -158,6 +170,15 @@ export default function AdminDashboard() {
                           </td>
                           <td className="py-5 px-6 text-right">
                             <div className="flex justify-end gap-3 items-center">
+                              {reg.payment_status === 'PAID' && (
+                                <button 
+                                  onClick={(e) => { e.stopPropagation(); handleResend(reg.id) }} 
+                                  className="p-2 text-gray-500 hover:text-blue-400 hover:bg-blue-400/10 rounded-lg transition"
+                                  title="Resend QR Ticket"
+                                >
+                                  <Send size={18} />
+                                </button>
+                              )}
                               <button 
                                 onClick={(e) => { e.stopPropagation(); handleDelete(reg.id) }} 
                                 className="p-2 text-gray-500 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition"

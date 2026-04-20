@@ -5,9 +5,9 @@ import { useNavigate } from 'react-router-dom'
 
 const EVENTS = [
   { icon: Code2,     title: 'Hackathon',     price: '₹99', priceNote: 'starting',   link: '/events/hackathon/register', isInternal: true },
-  { icon: Lightbulb, title: 'Idea Pitching', price: '₹69', priceNote: 'per team',   link: 'https://unstop.com', isInternal: false },
-  { icon: Mic2,      title: 'Debate',        price: '₹49', priceNote: 'per team',   link: 'https://unstop.com', isInternal: false },
-  { icon: Palette,   title: 'Poster Making', price: '₹49', priceNote: 'per person', link: 'https://unstop.com', isInternal: false },
+  { icon: Lightbulb, title: 'Idea Pitching', price: '₹69', priceNote: 'per team',   link: '/events/idea-pitching/register', isInternal: true },
+  { icon: Mic2,      title: 'Debate',        price: '₹49', priceNote: 'per person', link: '/events/debate/register', isInternal: true },
+  { icon: Palette,   title: 'Poster Making', price: '₹49', priceNote: 'per person', link: '/events/poster-making/register', isInternal: true },
 ]
 
 export default function RegisterModal({ open, onClose }) {

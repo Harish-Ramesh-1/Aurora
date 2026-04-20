@@ -1,6 +1,7 @@
 const express = require('express');
 const prisma = require('../utils/prisma');
 const jwt = require('jsonwebtoken');
+const { sendSuccessEmail } = require('../utils/email');
 const router = express.Router();
 
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'aurora2026';
@@ -89,6 +90,21 @@ router.delete('/registration/:id', auth, async (req, res) => {
     } catch (e) {
         console.error(e);
         res.status(500).json({ error: "Failed to delete" });
+    }
+});
+
+router.post('/resend-qr/:id', auth, async (req, res) => {
+    try {
+        const { id } = req.params;
+        const reg = await prisma.registration.findUnique({ where: { id }, include: { participants: true } });
+        if (!reg || reg.payment_status !== 'PAID') {
+            return res.status(400).json({ error: "Invalid or unpaid registration" });
+        }
+        await sendSuccessEmail(reg);
+        res.json({ success: true, message: "QR Ticket physically resent" });
+    } catch (e) {
+        console.error(e);
+        res.status(500).json({ error: "Failed to resend" });
     }
 });
 

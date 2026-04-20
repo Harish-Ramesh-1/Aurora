@@ -19,6 +19,7 @@ const events = [
     desc:          'Build tech solutions to sustainability challenges across 8 SDG-aligned tracks.',
     price:         '₹99',
     priceNote:     'starting',
+    route:         '/events/buildathon',
     bannerDark:    'linear-gradient(135deg, #0d0b36 0%, #162E93 55%, #2F2FE4 100%)',
     bannerLight:   'linear-gradient(135deg, #c8e6ff 0%, #9CD5FF 55%, #7AAACE 100%)',
     orb1Dark:      'rgba(47,47,228,0.55)',
